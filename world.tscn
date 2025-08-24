@@ -1,0 +1,219 @@
+[gd_scene load_steps=17 format=3 uid="uid://b4i1yuqkhhlol"]
+
+[ext_resource type="Script" uid="uid://dtj1nuso8yxa1" path="res://world.gd" id="1_fj7yv"]
+[ext_resource type="Texture2D" uid="uid://b3v1826bbne63" path="res://assets/img/starmap_2020_4k.jpg" id="2_2o6r5"]
+[ext_resource type="PackedScene" uid="uid://cyyt11p4uiq5c" path="res://player.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://c3hxor4cdxmdf" path="res://orbitalbody.tscn" id="4_036b0"]
+[ext_resource type="Texture2D" uid="uid://cjs157f37bh3u" path="res://assets/img/2k_sun.jpg" id="4_70uel"]
+[ext_resource type="Texture2D" uid="uid://daj67ptk50oor" path="res://assets/img/2k_mars.jpg" id="4_dwbse"]
+[ext_resource type="Texture2D" uid="uid://cyxckot050nqc" path="res://assets/img/2k_earth_daymap.jpg" id="5_gbfbk"]
+[ext_resource type="Texture2D" uid="uid://vx67yekwkh7" path="res://assets/img/2k_mercury.jpg" id="5_hiqwa"]
+[ext_resource type="Texture2D" uid="uid://hx1dbtopb0yc" path="res://assets/img/2k_venus_surface.jpg" id="6_2u3nc"]
+[ext_resource type="Texture2D" uid="uid://n3x66475jnil" path="res://assets/img/2k_saturn.jpg" id="6_pkg7o"]
+[ext_resource type="Texture2D" uid="uid://bdeacmfgjlpya" path="res://assets/img/8k_jupiter.jpg" id="9_udxuc"]
+[ext_resource type="Texture2D" uid="uid://b01sa6tlobsgu" path="res://assets/img/2k_uranus.jpg" id="12_ikiii"]
+[ext_resource type="Texture2D" uid="uid://3ye4kfym2dln" path="res://assets/img/2k_neptune.jpg" id="13_cbp6q"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_fj7yv"]
+panorama = ExtResource("2_2o6r5")
+
+[sub_resource type="Sky" id="Sky_tlwt5"]
+sky_material = SubResource("PanoramaSkyMaterial_fj7yv")
+
+[sub_resource type="Environment" id="Environment_aqk2v"]
+background_mode = 2
+sky = SubResource("Sky_tlwt5")
+glow_enabled = true
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_fj7yv")
+
+[node name="BG" type="Node3D" parent="."]
+
+[node name="Sunlight" type="DirectionalLight3D" parent="BG"]
+layers = 3
+
+[node name="Environment" type="WorldEnvironment" parent="BG"]
+environment = SubResource("Environment_aqk2v")
+
+[node name="CamRotate" type="Node3D" parent="BG"]
+
+[node name="CamPitch" type="Node3D" parent="BG/CamRotate"]
+
+[node name="Cam" type="Camera3D" parent="BG/CamRotate/CamPitch"]
+transform = Transform3D(1, 0, 1.39091e-08, 0, 1, 0, -1.39091e-08, 0, 1, 0, 0, 0)
+cull_mask = 1048574
+
+[node name="Bodies" type="Node3D" parent="BG"]
+
+[node name="Mercury" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("5_hiqwa")
+equatorial_radius = 24.397
+polar_radius = -1.0
+axial_tilt = 2.04
+equatorial_rotation_velocity = 3.026
+semi_major_axis = 57910.0
+eccentricity = 0.206
+inclination = 7.01
+longitude_of_ascending_node = 48.331
+argument_of_periapsis = 29.124
+mass = 3.301
+orbit_time = 7.603e+06
+
+[node name="Venus" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("6_2u3nc")
+equatorial_radius = 60.518
+polar_radius = -1.0
+axial_tilt = 177.0
+equatorial_rotation_velocity = 1.81
+has_atmosphere = true
+semi_major_axis = 108210.0
+eccentricity = 0.007
+inclination = 3.395
+longitude_of_ascending_node = 76.68
+argument_of_periapsis = 54.884
+mass = 48.675
+orbit_time = 1.94142e+07
+
+[node name="Earth" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("5_gbfbk")
+equatorial_radius = 63.71
+polar_radius = -1.0
+axial_tilt = 23.44
+equatorial_rotation_velocity = 465.1
+has_atmosphere = true
+semi_major_axis = 149598.0
+eccentricity = 0.017
+longitude_of_ascending_node = -11.261
+argument_of_periapsis = 114.208
+mass = 59.722
+orbit_time = 3.15581e+07
+
+[node name="Mars" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("4_dwbse")
+equatorial_radius = 33.895
+polar_radius = -1.0
+axial_tilt = 25.19
+equatorial_rotation_velocity = 241.0
+semi_major_axis = 227939.0
+eccentricity = 0.093
+inclination = 1.85
+longitude_of_ascending_node = 49.579
+mass = 6.417
+orbit_time = 5.93145e+07
+
+[node name="Jupiter" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("9_udxuc")
+equatorial_radius = 714.92
+polar_radius = 668.54
+axial_tilt = 3.13
+equatorial_rotation_velocity = 12600.0
+has_atmosphere = true
+semi_major_axis = 778479.0
+eccentricity = 0.049
+inclination = 1.303
+longitude_of_ascending_node = 100.464
+mass = 18982.0
+orbit_time = 3.7408e+08
+
+[node name="Saturn" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("6_pkg7o")
+equatorial_radius = 602.68
+polar_radius = 543.64
+axial_tilt = 26.73
+equatorial_rotation_velocity = 9870.0
+has_atmosphere = true
+semi_major_axis = 1.5145e+06
+eccentricity = 0.057
+inclination = 2.485
+longitude_of_ascending_node = 113.665
+mass = 5683.4
+orbit_time = 9.28656e+08
+
+[node name="Uranus" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("12_ikiii")
+equatorial_radius = 255.59
+polar_radius = 249.73
+axial_tilt = 82.23
+equatorial_rotation_velocity = 2590.0
+has_atmosphere = true
+semi_major_axis = 2.87097e+06
+eccentricity = 0.047
+inclination = 0.773
+longitude_of_ascending_node = 74.006
+mass = 868.1
+orbit_time = 2.64967e+09
+
+[node name="Neptune" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("13_cbp6q")
+equatorial_radius = 247.64
+polar_radius = 243.41
+axial_tilt = 28.32
+equatorial_rotation_velocity = 2680.0
+has_atmosphere = true
+semi_major_axis = 4.5e+06
+eccentricity = 0.009
+inclination = 1.77
+longitude_of_ascending_node = 131.783
+mass = 1024.09
+orbit_time = 5.19713e+09
+
+[node name="Sun" parent="BG/Bodies" groups=["planets"] instance=ExtResource("4_036b0")]
+albedo_texture = ExtResource("4_70uel")
+equatorial_radius = 695.7
+polar_radius = -1.0
+axial_tilt = 7.25
+equatorial_rotation_velocity = 1997.0
+star = true
+mass = 1.98848e+07
+
+[node name="FG" type="SubViewportContainer" parent="."]
+offset_right = 1600.0
+offset_bottom = 900.0
+
+[node name="VP" type="SubViewport" parent="FG"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1600, 900)
+render_target_update_mode = 4
+
+[node name="Player" parent="FG/VP" instance=ExtResource("3_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -408)
+
+[node name="UI" type="CanvasLayer" parent="FG/VP"]
+
+[node name="Game" type="Control" parent="FG/VP/UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+
+[node name="StartScreen" type="Control" parent="FG/VP/UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Options" type="Control" parent="FG/VP/UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Debug" type="Control" parent="FG/VP/UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DebugText" type="RichTextLabel" parent="FG/VP/UI/Debug"]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+text = "DEBUG"
+
+[node name="Minimap" type="Control" parent="FG/VP/UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
